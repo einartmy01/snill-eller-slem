@@ -106,6 +106,28 @@ Denne kan begynne før koden er klar. Uten fasit vet vi ikke om verkstedet virke
 
 ---
 
+## Fordeling på agenter (Sonnet 5.5)
+
+Vi valgte Node. Hver nisse har fått sin egen fil i `node/src/nisser/`, og `verksted.js` kobler dem sammen.
+Hver agent har egne filer, så de kan jobbe samtidig uten konflikter.
+
+| Agent | Spor | Filer |
+|---|---|---|
+| 1 Verktøy | A | `node/src/verktoy.js` (`les_fil`, `finn_bruk`), `node/test/verktoy.test.js` |
+| 2 Fasit | E | `fasit/212.md`, `fasit/213.md`, `fasit/214.md`, `fasit/fasit.json` |
+| 3 Lesbarhet | B | `node/src/nisser/lesbarhetsnissen.js` |
+| 4 Test | C | `node/src/nisser/testnissen.js` |
+| 5 Kontroll og verksmester | D | `node/src/nisser/kontrollnissen.js`, `node/src/nisser/verksmesteren.js` |
+| 6 Evaluering | E/F | `node/src/evaluer.js`, `node/src/evaluering/`, `node/test/evaluer.test.js` |
+| 7 GitHub | F | `node/src/github.js`, `node/test/github.test.js` |
+
+**Kontrakt mellom sporene.** Verksmesterens svar slutter med en ```json-blokk:
+`{"pr", "dom", "begrunnelse", "funn": [{"fil", "linje", "alvor", "regel", "nisse", "tekst"}]}`.
+Evalueringen og GitHub-posteren leser denne blokken.
+
+**Kommandoer** (fra `node/`): `npm test` kjører testene offline. `npm start -- "PR #213 ..."` kjører verkstedet. `npm run evaluer` måler mot fasiten.
+`npm run github -- --svar <fil> --repo eier/navn --pr <nr>` viser hva som ville blitt postet, og poster bare med `--post`.
+
 ## Rekkefølge og avhengigheter
 
 ```
